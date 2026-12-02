@@ -1,0 +1,14 @@
+1. Give one request on the Campus Events API that returns 401 and one that returns 403. What is the difference?
+   Difference: 401 means the server does not know who you are (authentication failed). 403 means the server knows who you are, but your role is not allowed to perform that action (authorization failed).
+2. The database leaks. Why can the attacker not log in as Dara, even though they have her passwordHash? What would change if we had used SHA-256 without a salt?
+   Why the attacker cannot log in: The login endpoint expects the plaintext password, not the hash. Because password hashing algorithms (like bcrypt, scrypt, or Argon2) are one-way, intentionally slow, and salted, the attacker cannot reverse passwordHash to recover Dara's password and brute-forcing it is computationally expensive.
+
+   With unsalted SHA-256: SHA-256 is built to be fast, allowing attackers to test billions of guesses per second on GPUs. Without a salt, identical passwords produce identical hashes, so attackers can instantly look up common passwords using precomputed rainbow tables and spot users who share the same password.
+
+3. The JWT payload says "role": "STUDENT". A student edits it to ORGANISER and sends it. Which line of code refuses it, and why?
+   A JWT's signature is cryptographically generated from the header, the payload, and the server's secret key. Changing "STUDENT" to "ORGANISER" alters the payload without producing a matching signature (since the student doesn't have the server's secret). When jwt.verify recomputes the signature, it doesn't match and throws a verification error, rejecting the request.
+4. The Vue router guard already hides /events/new from students. Why must the API check the role again?
+   The Vue router guard runs in the browser, which the user completely controls. A student can bypass the UI entirely and send a POST /events request directly to the API using curl, Postman, or browser DevTools (fetch), or modify the Pinia store in memory. Frontend guards are for user experience; real security must always be enforced on the server.
+5. We keep the token in localStorage. What can an XSS attack do with it, and what would an httpOnly cookie change?
+   What XSS can do with localStorage: Any malicious JavaScript injected into the page can call localStorage.getItem(...), read the JWT, and send it to an attacker's server. The attacker can then impersonate the user from anywhere until the token expires.
+   The browser blocks JavaScript from reading httpOnly cookies (document.cookie won't expose them), so an XSS attack cannot steal and exfiltrate the token. (An active XSS payload could still trigger authenticated requests from the victim's browser session, and cookies need SameSite attributes to guard against CSRF, but the token itself stays out of reach.)
