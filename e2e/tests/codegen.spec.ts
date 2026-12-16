@@ -1,0 +1,25 @@
+import { test, expect } from '@playwright/test';
+
+// A1: record this test with codegen, paste it here, then clean it up.
+//   Terminal 1: npm run test:ui          (starts the API and the web app, keep it open)
+//   Terminal 2: npm run codegen
+// In the codegen browser: search for "party", open the Welcome Party.
+// Then: remove the steps you do not need, and add assertions (codegen records no checks):
+// one card is shown, the event page's heading is "Welcome Party", the location is shown.
+test('A1: searching for "party" shows only the Welcome Party', async ({ page }) => {
+  // paste the recorded steps here
+  await page.goto('http://localhost:5174/');
+
+  // Search for "party"
+  await page.getByRole('searchbox', { name: 'Search' }).fill('party');
+
+  // Assert only one card is shown
+  await expect(page.getByText(/^1 of \d+ events$/)).toBeVisible();
+  await expect(page.getByRole('article')).toHaveCount(1);
+
+  // Open the Welcome Party
+  await page.getByRole('link', { name: 'Welcome Party' }).click();
+
+  // Assert the heading is shown on the event page
+  await expect(page.getByRole('heading', { name: 'Welcome Party' })).toBeVisible();
+});
