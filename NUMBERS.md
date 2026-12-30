@@ -2,24 +2,24 @@
 
 Fill in "Before" in Part A, and "After" in Part E.
 
-| What | How | Before | After |
-| --- | --- | --- | --- |
-| SQL queries for one `GET /books` | `X-Query-Count` header (DevTools, Network, Headers) | | |
-| Q1 time, plan | `npm run explain` in `api/` | | |
-| Q2 time, plan | `npm run explain` | | |
-| Q3 time, plan | `npm run explain` | | |
-| Q4 time, plan | `npm run explain` | | |
-| Bytes of `GET /books?pageSize=50` | `curl` with `Accept-Encoding: gzip` (handout, Part A) | | |
-| First download: `index-….js` | `npm run build` in `web/` (size and gzip size) | | |
-| List page: Performance / Accessibility / Best practices / SEO | Lighthouse, Desktop | | |
-| List page: LCP / CLS | Lighthouse, Desktop | | |
-| Book page (`/books/1`): the 4 scores | Lighthouse, Desktop | | |
+| What                                                          | How                                                   | Before             | After |
+| ------------------------------------------------------------- | ----------------------------------------------------- | ------------------ | ----- |
+| SQL queries for one `GET /books`                              | `X-Query-Count` header (DevTools, Network, Headers)   | 14                 |       |
+| Q1 time, plan                                                 | `npm run explain` in `api/`                           | 5.28ms             |       |
+| Q2 time, plan                                                 | `npm run explain`                                     | 4.60ms             |       |
+| Q3 time, plan                                                 | `npm run explain`                                     | 5.57ms             |       |
+| Q4 time, plan                                                 | `npm run explain`                                     | 9.18ms             |       |
+| Bytes of `GET /books?pageSize=50`                             | `curl` with `Accept-Encoding: gzip` (handout, Part A) | 7861               |       |
+| First download: `index-….js`                                  | `npm run build` in `web/` (size and gzip size)        | 349.30kB / 60.14kB |       |
+| List page: Performance / Accessibility / Best practices / SEO | Lighthouse, Desktop                                   | 99 / 80 / 100 / 83 |       |
+| List page: LCP / CLS                                          | Lighthouse, Desktop                                   | 0.4s / 0           |       |
+| Book page (`/books/1`): the 4 scores                          | Lighthouse, Desktop                                   | 90 / 90 / 100 / 92 |       |
 
 Problems Lighthouse showed on the list page (Part A):
 
-1.
-2.
-3.
+1. Render-blocking request
+2. LCP breakdown
+3. Network Dependency tree
 
 Problems that only the keyboard test showed (Part E):
 
