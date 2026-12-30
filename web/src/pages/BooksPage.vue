@@ -54,7 +54,7 @@ onMounted(() => {
   <SearchBar v-model:q="q" v-model:genre="genre" :genres="genres" @search="search" />
   <!-- TODO D9: after a search, a screen reader user does not know that the list changed.
        Add role="status" to this <p>: the new count is then read out, without moving the focus. -->
-  <p class="count">
+  <p role="status" class="count">
     {{ loading ? "Loading…" : `${total.toLocaleString("en")} ${total === 1 ? "book" : "books"} found` }}
   </p>
   <p v-if="error" class="error">{{ error }}</p>

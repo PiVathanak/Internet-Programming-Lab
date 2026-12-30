@@ -40,9 +40,9 @@ async function submit() {
               :aria-describedby="error ? 'student-id-hint student-id-error' : 'student-id-hint'"
               (this replaces aria-describedby="student-id-hint")
            3. on the error <p>: id="student-id-error" and role="alert" -->
-      <input id="student-id" v-model="studentId" autocomplete="off" aria-describedby="student-id-hint" />
+      <input id="student-id" v-model="studentId" autocomplete="off" :aria-invalid="error ? 'true' : 'false'" :aria-describedby="error ? 'student-id-hint student-id-error' : 'student-id-hint'" />
       <p id="student-id-hint" class="hint">For example e20230001</p>
-      <p v-if="error" class="error">{{ error }}</p>
+      <p v-if="error" id="student-id-error" role="alert" class="error">{{ error }}</p>
     </div>
     <button type="submit" :disabled="disabled || sending">Reserve this book</button>
   </form>

@@ -33,14 +33,14 @@ export function makeRouter(history: RouterHistory = createWebHistory()) {
 
   router.afterEach((to, from) => {
     // TODO D10a: set the browser tab's title, for example "Find a book · Campus Library":
-    //   document.title = `${to.meta.title} · ${SITE}`;
+      document.title = `${to.meta.title} · ${SITE}`;
 
     // First load: leave the focus where the browser puts it
     if (!from.matched.length || to.fullPath === from.fullPath) return;
 
     // TODO D10b: after a click on a link, move the focus to the new page's h1.
     // Wait until Vue has shown the new page, then call the helper in focus.ts:
-    //   void nextTick(focusMainHeading);
+       void nextTick(focusMainHeading);
   });
 
   return router;
